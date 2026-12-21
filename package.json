@@ -1,0 +1,26 @@
+{
+  "name": "shopify-address-and-pixel-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency Shopify shipping address risk validator (PO Box, Packstation, missing house number, 7-country postal codes) + March 1, 2027 legacy asyncLoad ScriptTag storefront scanner.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "shopify-guard": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/guard.test.mjs"
+  },
+  "keywords": [
+    "shopify",
+    "po-box-blocker",
+    "address-validation",
+    "fulfillment-hold",
+    "shopify-basic",
+    "3pl",
+    "shipstation",
+    "scripttag-2027",
+    "web-pixels"
+  ],
+  "author": "OrderGuard Labs",
+  "license": "MIT"
+}
