@@ -1,26 +1,51 @@
-# Shopify Address & Pixel Guard (Open-Source Rules & CLI)
+# Shopify Address & Pixel Guard — MCP Server & CLI
 
-Zero-dependency JavaScript/Node.js toolkit for **Shopify merchants, 3PL operators, and developers** dealing with two expensive Shopify headaches:
+Zero-dependency **Model Context Protocol (MCP) Server** & CLI for **Shopify merchants, 3PL operators, agencies, and AI assistants (Claude, Cursor, ChatGPT)** dealing with two expensive Shopify headaches:
 
-1. **Stopping P.O. Boxes, German Packstations, Missing House Numbers (`Hausnummer fehlt`), and Invalid Postal Codes on Shopify Basic / Grow plans (without $2,300/mo Shopify Plus)** before ShipStation / ShipBob / 3PL prints an undeliverable courier label.
-2. **Auditing Shopify storefronts for legacy `asyncLoad()` ScriptTags** ahead of Shopify's **March 1, 2027** ScriptTag shutoff and detecting unsandboxed hardcoded Meta/Google/TikTok pixels.
+1. **Auditing Shopify storefronts for expiring March 1, 2027 legacy `asyncLoad()` ScriptTags** and unsandboxed Meta, Google (GA4/GTM), and TikTok tracking scripts.
+2. **Stopping P.O. Boxes, German Packstations, Missing House Numbers (`Hausnummer fehlt`), and Invalid Postal Codes on Shopify Basic / Grow plans (without $2,300/mo Shopify Plus)** before ShipStation / ShipBob / 3PL prints an undeliverable courier label.
 
-> **Don't want to self-host webhooks, Fulfillment Holds, and Checkout Extensibility UI blocks?**
-> - **Free Managed Shopify App (Basic/Grow/Advanced/Plus)**: [**OrderGuard: PO Box & Edit on Shopify App Store**](https://apps.shopify.com/orderguard-8?utm_source=github&utm_medium=oss_readme&utm_campaign=toolkit) — Free up to 15 guarded orders/month (auto Fulfillment Hold + buyer self-serve in-place address edit with zero duplicate orders).
-> - **Free No-Login Web P.O. Box & Address Risk Checker**: [orderguard-web-production.up.railway.app/scan](https://orderguard-web-production.up.railway.app/scan)
-> - **Free No-Login Web 2027 ScriptTag & Pixel Auditor**: [pixelguard-web-production.up.railway.app/scan](https://pixelguard-web-production.up.railway.app/scan)
-
----
-
-## Why Merchants Need This
-
-- **Express Checkout Bypass**: Shop Pay and Apple Pay autofill routinely bypass shipping policy warnings like *"We do not ship to P.O. Boxes"*, sending UPS/FedEx orders straight to your 3PL and triggering **$15–$22 address-correction or return-to-sender fees**.
-- **EU Missing House Numbers**: In Germany (`Hausnummer fehlt`) and the Netherlands (`Huisnummer ontbreekt`), browser autofill often drops building numbers—causing automatic DHL/DPD delivery failures.
-- **March 1, 2027 ScriptTag Cutoff**: Shopify is discontinuing legacy `asyncLoad()` ScriptTag injection in favor of Theme App Extensions and Customer Events Web Pixels.
+> **Live Hosted Tools & Managed Services (OrderGuard Labs):**
+> - **Remote MCP Endpoint (Zero Install)**: `https://pixelguard-web-production.up.railway.app/mcp`
+> - **Free No-Login 2027 ScriptTag & Pixel Web Scanner**: [pixelguard-web-production.up.railway.app/scan](https://pixelguard-web-production.up.railway.app/scan)
+> - **48-Hour Done-For-You ScriptTag & Pixel Cleanup ($199 Flat · $0 Upfront)**: [pixelguard-web-production.up.railway.app/fix](https://pixelguard-web-production.up.railway.app/fix) — pay only after a live re-scan verifies 0 legacy scripts remain (includes 12 months of OrderGuard Pro free).
+> - **OrderGuard on Shopify App Store (Basic/Grow/Advanced/Plus)**: [**Install OrderGuard Free**](https://apps.shopify.com/orderguard-8?utm_source=github&utm_medium=oss_readme&utm_campaign=toolkit) — Free up to 15 guarded orders/month, 7 languages, native Fulfillment Hold + buyer self-serve in-place address edit.
 
 ---
 
-## Quick Start (CLI)
+## Connect to Claude, Cursor, or Any MCP Client
+
+### Option A — Zero-Install Remote MCP Connector (Streamable HTTP)
+Add this URL directly in **Claude Connectors** (`Settings -> Connectors -> Add custom connector`) or **Cursor**:
+
+```text
+https://pixelguard-web-production.up.railway.app/mcp
+```
+
+### Option B — Local Stdio MCP Server via `npx` (Zero Dependencies)
+Add to `claude_desktop_config.json` or `.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "shopify-guard": {
+      "command": "npx",
+      "args": ["-y", "github:1dulei/shopify-address-and-pixel-guard"]
+    }
+  }
+}
+```
+
+### Exposed MCP Tools
+| Tool | What It Does |
+| :--- | :--- |
+| `scan_shopify_storefront_scripttags` | Scans any public Shopify domain for expiring March 1, 2027 `asyncLoad()` ScriptTags and hardcoded Meta/GA4/GTM/TikTok scripts. |
+| `validate_shopify_shipping_address` | Checks US/CA/GB/DE/AU/FR/NL addresses for P.O. Boxes, Packstations, missing house numbers, invalid postal codes, and 35-char 3PL limits. |
+| `get_shopify_migration_concierge_quote` | Returns the Theme App Embed / Web Pixel migration scope and $0-upfront $199 48-hour Done-For-You booking link. |
+
+---
+
+## CLI Usage
 
 Requires Node.js 18+ (zero external dependencies).
 
@@ -32,20 +57,9 @@ node bin/cli.mjs check-address "Packstation 104" --zip 10115 --country DE
 
 # 2. Scan any live Shopify storefront for March 1, 2027 legacy asyncLoad() ScriptTags
 node bin/cli.mjs scan mystore.com
-```
 
-## Library Usage
-
-```js
-import { validateShippingAddress, extractAsyncLoadScriptTags } from './src/index.mjs';
-
-const result = validateShippingAddress(
-  { address1: 'P.O. Box 419', city: 'Austin', zip: '78701', countryCode: 'US' },
-  { blockPoBox: true, requireHouseNumber: true, validatePostalCode: true }
-);
-
-console.log(result);
-// { valid: false, shouldHold: true, riskLevel: 'HIGH', issues: [{ code: 'PO_BOX_DETECTED', ... }] }
+# 3. Start stdio MCP server directly
+node bin/cli.mjs mcp
 ```
 
 ## Run Tests
@@ -54,6 +68,7 @@ console.log(result);
 npm test
 ```
 
-## Production Shopify Playbooks
+## Production Shopify Playbooks & AI Specs
+- [Shopify 2027 ScriptTag & Web Pixel Migration Playbooks](https://pixelguard-web-production.up.railway.app/guides)
 - [How to Block P.O. Boxes & Missing House Numbers on Shopify Basic (Without Plus)](https://orderguard-web-production.up.railway.app/guides)
-- [Install OrderGuard Free on Shopify App Store](https://apps.shopify.com/orderguard-8?utm_source=github&utm_medium=oss_readme&utm_campaign=footer)
+- [OpenAPI 3.1 Spec](https://pixelguard-web-production.up.railway.app/openapi.json) · [llms.txt](https://pixelguard-web-production.up.railway.app/llms.txt)

@@ -1,17 +1,26 @@
 {
   "name": "shopify-address-and-pixel-guard",
-  "version": "1.0.0",
-  "description": "Zero-dependency Shopify shipping address risk validator (PO Box, Packstation, missing house number, 7-country postal codes) + March 1, 2027 legacy asyncLoad ScriptTag storefront scanner.",
+  "version": "1.1.0",
+  "description": "Zero-dependency Shopify MCP Server & CLI: audit expiring March 1, 2027 asyncLoad ScriptTags, Web Pixels, and non-Plus P.O. Box / Packstation / missing house number shipping risks.",
   "type": "module",
   "main": "./src/index.mjs",
   "bin": {
-    "shopify-guard": "./bin/cli.mjs"
+    "shopify-address-and-pixel-guard": "./bin/mcp-server.mjs",
+    "shopify-guard": "./bin/cli.mjs",
+    "shopify-guard-mcp": "./bin/mcp-server.mjs"
   },
   "scripts": {
-    "test": "node --test tests/guard.test.mjs"
+    "test": "node --test tests/guard.test.mjs",
+    "mcp": "node bin/mcp-server.mjs"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude-mcp",
+    "cursor-mcp",
     "shopify",
+    "shopify-scripttag",
     "po-box-blocker",
     "address-validation",
     "fulfillment-hold",
@@ -21,6 +30,11 @@
     "scripttag-2027",
     "web-pixels"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/1dulei/shopify-address-and-pixel-guard"
+  },
+  "homepage": "https://pixelguard-web-production.up.railway.app/scan",
   "author": "OrderGuard Labs",
   "license": "MIT"
 }

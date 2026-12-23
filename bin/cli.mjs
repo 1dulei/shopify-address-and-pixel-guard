@@ -9,6 +9,11 @@ function getFlag(name, fallback = '') {
 }
 
 async function main() {
+  if (cmd === 'mcp' || cmd === '--mcp') {
+    await import('./mcp-server.mjs');
+    return;
+  }
+
   if (cmd === 'check-address' && arg1) {
     const zip = getFlag('--zip');
     const countryCode = getFlag('--country', 'US');
