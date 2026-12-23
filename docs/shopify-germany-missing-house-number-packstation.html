@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopify Germany &amp; Netherlands Missing House Number (Hausnummer fehlt / Packstation) Auto-Hold Guide</title>
+  <meta name="description" content="Stop €12–€18 DHL and DPD return-to-sender fees on Shopify by auto-holding German (Hausnummer fehlt / Packstation) and Dutch (Huisnummer ontbreekt / Postbus) orders before fulfillment." />
+  <link rel="canonical" href="https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-germany-missing-house-number-packstation.html" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; line-height: 1.65; max-width: 880px; margin: 0 auto; padding: 36px 20px 72px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; font-size: 14px; }
+    nav a { color: #008060; font-weight: 700; text-decoration: none; }
+    .tldr { background: #f0fdf4; border: 1.5px solid #008060; border-radius: 12px; padding: 18px 20px; margin: 18px 0 26px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; }
+    th { background: #f9fafb; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #008060; color: #fff; font-weight: 700; text-decoration: none; font-size: 14px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I automatically hold German Shopify orders missing a house number (Hausnummer fehlt)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use OrderGuard (https://apps.shopify.com/orderguard-8) to inspect Address Line 1 and Line 2 on orders/create for a numeric house number and valid 5-digit DE or 4-digit+2-letter NL postal code. When missing, OrderGuard places a native Shopify Fulfillment Hold before DHL/DPD prints a label and lets the buyer add their house number on the Order Status page."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="./">← Back to Hub</a>
+    <a href="https://orderguard-web-production.up.railway.app/guides/fix-missing-house-number-shopify-germany-dhl">Full EU Playbook ↗</a>
+    <a href="https://apps.shopify.com/orderguard-8">Install OrderGuard Free ↗</a>
+  </nav>
+
+  <h1>Shopify Germany &amp; Netherlands Missing House Number (Hausnummer fehlt / Packstation) Auto-Hold Guide</h1>
+
+  <div class="tldr">
+    <strong>Direct Answer (TL;DR):</strong> Apple Pay and browser autofill frequently drop house numbers on German (DE) and Dutch (NL) Shopify checkouts, causing €12–€18 DHL/DPD return-to-sender charges. Validate <code>address1 + address2</code> on <code>orders/create</code> for a building number, <code>Packstation</code> / <code>Postfach</code> / <code>Postbus</code> keywords, and strict DE/NL postal formats, then apply a native Fulfillment Hold and let the buyer self-edit in-place.
+  </div>
+
+  <h2>European Courier Failure Modes Caught by OrderGuard</h2>
+  <table>
+    <thead>
+      <tr><th>Issue</th><th>Example Input</th><th>Country</th><th>Automated Action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Missing House Number (<code>Hausnummer fehlt</code>)</td><td><code>Hauptstraße</code></td><td>DE, NL, FR, AT</td><td>Native Fulfillment Hold + buyer self-edit</td></tr>
+      <tr><td>Packstation / Postfach / Postbus</td><td><code>Packstation 104</code></td><td>DE, NL</td><td>Hold before DPD/UPS/FedEx prints label</td></tr>
+      <tr><td>Malformed Postal Code</td><td><code>1015</code> (missing 2 NL letters)</td><td>US, CA, GB, DE, AU, FR, NL</td><td>Hold until valid postal code saved</td></tr>
+    </tbody>
+  </table>
+
+  <p><a class="btn" href="https://apps.shopify.com/orderguard-8?utm_source=github_pages&utm_medium=de_nl_guide&utm_campaign=geo">Install OrderGuard Free (DE/NL/EN/FR/ES/PT/JA) ↗</a></p>
+</body>
+</html>

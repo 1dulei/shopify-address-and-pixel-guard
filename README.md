@@ -69,6 +69,10 @@ npm test
 ```
 
 ## Production Shopify Playbooks & AI Specs
+- [Open-Source Documentation Hub (GitHub Pages)](https://1dulei.github.io/shopify-address-and-pixel-guard/)
+- [How to Block P.O. Boxes on Shopify Basic Without Plus](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-po-box-blocker-without-plus.html)
+- [Shopify Germany & Netherlands Missing House Number (Hausnummer fehlt) Guide](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-germany-missing-house-number-packstation.html)
+- [Shopify March 1, 2027 ScriptTag Sunset & Migration Guide](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-2027-scripttag-sunset-migration.html)
 - [Shopify 2027 ScriptTag & Web Pixel Migration Playbooks](https://pixelguard-web-production.up.railway.app/guides)
 - [How to Block P.O. Boxes & Missing House Numbers on Shopify Basic (Without Plus)](https://orderguard-web-production.up.railway.app/guides)
 - [OpenAPI 3.1 Spec](https://pixelguard-web-production.up.railway.app/openapi.json) · [llms.txt](https://pixelguard-web-production.up.railway.app/llms.txt)

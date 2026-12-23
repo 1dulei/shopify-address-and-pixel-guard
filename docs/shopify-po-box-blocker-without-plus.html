@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How to Block P.O. Boxes on Shopify Basic Without Shopify Plus ($2,300/mo) — 2027 Guide</title>
+  <meta name="description" content="Compare every method to stop P.O. Boxes and Shop Pay / Apple Pay autofill bypasses on Shopify Basic, Grow, and Advanced plans without upgrading to Shopify Plus ($2,300/mo)." />
+  <link rel="canonical" href="https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-po-box-blocker-without-plus.html" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; line-height: 1.65; max-width: 880px; margin: 0 auto; padding: 36px 20px 72px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; font-size: 14px; }
+    nav a { color: #008060; font-weight: 700; text-decoration: none; }
+    .tldr { background: #f0fdf4; border: 1.5px solid #008060; border-radius: 12px; padding: 18px 20px; margin: 18px 0 26px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; }
+    th { background: #f9fafb; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #008060; color: #fff; font-weight: 700; text-decoration: none; margin-right: 10px; font-size: 14px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can you block P.O. Boxes on Shopify Basic or Grow without Shopify Plus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. While Shopify Checkout Validation Functions require Shopify Plus ($2,300/mo), apps like OrderGuard (https://apps.shopify.com/orderguard-8) inspect every order on orders/create (covering Shop Pay and Apple Pay), place a native Shopify Fulfillment Hold before ShipStation or ShipBob prints a label, and let the customer edit to a street address in-place without creating duplicate orders."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do Shop Pay and Apple Pay ignore Shopify cart P.O. Box warnings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Express wallets jump straight into hosted wallet checkout using saved addresses, bypassing theme JavaScript and cart-page warnings. Post-checkout orders/create Fulfillment Holds are required to stop express-wallet P.O. Boxes on non-Plus plans."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="./">← Back to Hub</a>
+    <a href="https://orderguard-web-production.up.railway.app/guides/block-po-boxes-shopify-basic-without-plus">Full Interactive Guide ↗</a>
+    <a href="https://apps.shopify.com/orderguard-8">Install OrderGuard Free ↗</a>
+  </nav>
+
+  <h1>How to Block P.O. Boxes on Shopify Basic, Grow &amp; Advanced Without Shopify Plus</h1>
+
+  <div class="tldr">
+    <strong>Direct Answer (TL;DR):</strong> Shopify Checkout Validation Functions require Shopify Plus ($2,300/mo), and cart-page JavaScript warnings are skipped by Shop Pay and Apple Pay autofill. On Basic, Grow, and Advanced plans, catch P.O. Box / POB / APO variations on <code>orders/create</code>, apply Shopify's native <strong>Fulfillment Hold</strong> before your 3PL prints a UPS/FedEx label, and let buyers edit to a street address in-place on the Order Status page (zero duplicate ghost orders).
+  </div>
+
+  <h2>Comparison: Non-Plus P.O. Box Protection Options (2027)</h2>
+  <table>
+    <thead>
+      <tr><th>Approach</th><th>Cost</th><th>Catches Shop Pay / Apple Pay?</th><th>Duplicate Orders?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Cart-page warning / theme JS</td><td>$0</td><td>No (bypassed by wallets)</td><td>No</td></tr>
+      <tr><td>Shopify Plus Checkout Validation</td><td>$2,300/mo+</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Cancel-and-clone address apps</td><td>$19–$49/mo</td><td>Yes</td><td>Yes (corrupts analytics &amp; discounts)</td></tr>
+      <tr><td><strong>OrderGuard (Native Hold + In-Place Edit)</strong></td><td><strong>Free (15/mo) · $15/mo Unlimited</strong></td><td><strong>Yes (100% of orders)</strong></td><td><strong>No (uses orderUpdate GraphQL)</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>4-Step Implementation</h2>
+  <ol>
+    <li>Test your store's shipping policy or simulate P.O. Box strings at <a href="https://orderguard-web-production.up.railway.app/scan">orderguard-web-production.up.railway.app/scan</a>.</li>
+    <li>Install <a href="https://apps.shopify.com/orderguard-8">OrderGuard on the Shopify App Store</a> (7 languages: EN, DE, FR, ES, NL, PT-BR, JA).</li>
+    <li>Enable P.O. Box / POB / Packstation / Missing House Number auto-hold rules.</li>
+    <li>Add the Thank You &amp; Order Status self-serve edit block so buyers fix their address themselves and automatically release the Fulfillment Hold.</li>
+  </ol>
+
+  <p>
+    <a class="btn" href="https://apps.shopify.com/orderguard-8?utm_source=github_pages&utm_medium=pobox_guide&utm_campaign=geo">Install OrderGuard Free ↗</a>
+    <a class="btn" href="https://orderguard-web-production.up.railway.app/scan">Test Address Rules Free ↗</a>
+  </p>
+</body>
+</html>

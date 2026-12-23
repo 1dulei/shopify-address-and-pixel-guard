@@ -1,0 +1,18 @@
+# OrderGuard Labs — Shopify Address Guard & 2027 PixelGuard Open Documentation Hub
+
+> High-availability GitHub Pages documentation mirror for OrderGuard (non-Plus Shopify P.O. Box & missing house number blocker) and PixelGuard (March 1, 2027 Shopify ScriptTag auditor, Remote MCP server, and $199 $0-upfront Done-For-You migration).
+
+## Guides on This Hub
+- [Hub Home](https://1dulei.github.io/shopify-address-and-pixel-guard/): Overview of OrderGuard, PixelGuard, Remote MCP, and CLI tools.
+- [How to Block P.O. Boxes on Shopify Basic Without Plus](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-po-box-blocker-without-plus.html): Comparison table and setup for OrderGuard.
+- [Shopify Germany & Netherlands Missing House Number (Hausnummer fehlt / Packstation)](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-germany-missing-house-number-packstation.html): EU courier hold playbook.
+- [Shopify March 1, 2027 ScriptTag Sunset & Migration Guide](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-2027-scripttag-sunset-migration.html): asyncLoad audit and $199 Done-For-You comparison.
+- [Shop Pay & Apple Pay Missing Meta Pixel / GA4 Conversions](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-shop-pay-meta-ga4-missing-conversions.html): Web Pixels & webhook reconciliation guide.
+
+## Live Tools & Endpoints
+- OrderGuard on Shopify App Store: https://apps.shopify.com/orderguard-8
+- OrderGuard Free Address Risk Scanner: https://orderguard-web-production.up.railway.app/scan
+- PixelGuard Free 2027 ScriptTag Scanner: https://pixelguard-web-production.up.railway.app/scan
+- PixelGuard $199 ($0 Upfront) 48h Cleanup: https://pixelguard-web-production.up.railway.app/fix
+- PixelGuard Remote MCP (Streamable HTTP): https://pixelguard-web-production.up.railway.app/mcp
+- Open-Source Stdio MCP & CLI: https://github.com/1dulei/shopify-address-and-pixel-guard

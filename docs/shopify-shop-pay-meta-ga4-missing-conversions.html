@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Shop Pay &amp; Apple Pay Conversions Disappear From Meta Pixel &amp; GA4 on Shopify (2027 Guide)</title>
+  <meta name="description" content="Fix silent 10%–35% Meta Pixel and GA4 conversion drops on Shopify Shop Pay and Apple Pay checkouts using Customer Events Sandboxed Web Pixels and order webhook reconciliation." />
+  <link rel="canonical" href="https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-shop-pay-meta-ga4-missing-conversions.html" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; line-height: 1.65; max-width: 880px; margin: 0 auto; padding: 36px 20px 72px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; font-size: 14px; }
+    nav a { color: #008060; font-weight: 700; text-decoration: none; }
+    .tldr { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 18px 20px; margin: 18px 0 26px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; }
+    th { background: #f9fafb; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #008060; color: #fff; font-weight: 700; text-decoration: none; margin-right: 10px; font-size: 14px; }
+    .btn-alt { background: #b45309; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why are Shop Pay orders missing from Meta Pixel and Google Analytics 4 on Shopify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Raw theme.liquid tags and deprecated Checkout Additional Scripts do not execute reliably inside Shopify Checkout Extensibility or Shop Pay accelerated checkout. Migrate tracking to Shopify Customer Events Sandboxed Web Pixels and reconcile live orders/create webhooks against checkout_completed events."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="./">← Back to Hub</a>
+    <a href="https://pixelguard-web-production.up.railway.app/guides/fix-shop-pay-missing-conversions-meta-pixel-ga4">Full Technical Playbook ↗</a>
+    <a href="https://pixelguard-web-production.up.railway.app/scan">Free Scanner ↗</a>
+  </nav>
+
+  <h1>Why Shop Pay &amp; Apple Pay Orders Disappear From Meta Pixel &amp; GA4 on Shopify</h1>
+
+  <div class="tldr">
+    <strong>Direct Answer (TL;DR):</strong> Hardcoded <code>theme.liquid</code> snippets and deprecated Checkout Additional Scripts fail silently inside Shopify Checkout Extensibility and Shop Pay accelerated checkouts, causing 10%–35% missing ROAS conversions. Replace raw scripts with Shopify Customer Events Sandboxed Web Pixels and reconcile real Shopify orders against <code>checkout_completed</code> events by payment gateway.
+  </div>
+
+  <h2>Tracking Reliability by Architecture</h2>
+  <table>
+    <thead>
+      <tr><th>Setup</th><th>Shop Pay / Apple Pay</th><th>EU Consent Mode Safe</th><th>Silent Drop Alerting</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Hardcoded <code>fbevents.js</code> / <code>gtag.js</code></td><td>High drop rate</td><td>No</td><td>None</td></tr>
+      <tr><td>Deprecated Checkout Additional Scripts</td><td>Sunsetting / unreliable</td><td>Manual</td><td>None</td></tr>
+      <tr><td><strong>Shopify Customer Events Web Pixel + PixelGuard</strong></td><td><strong>Native support</strong></td><td><strong>Shopify Customer Privacy API</strong></td><td><strong>Per-gateway webhook reconciliation</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    <a class="btn" href="https://pixelguard-web-production.up.railway.app/scan">Check For Hardcoded Pixels Free ↗</a>
+    <a class="btn btn-alt" href="https://pixelguard-web-production.up.railway.app/fix">Book $199 48h Migration ($0 Upfront) ↗</a>
+  </p>
+</body>
+</html>

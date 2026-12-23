@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopify March 1, 2027 ScriptTag Sunset &amp; Web Pixel Migration Guide — PixelGuard</title>
+  <meta name="description" content="Audit expiring March 1, 2027 Shopify asyncLoad ScriptTags (Stamped, Recharge, Klaviyo, Rise.ai, Meta, GA4) in 3 seconds and compare DIY vs Agency vs $199 ($0 upfront) Done-For-You migration." />
+  <link rel="canonical" href="https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-2027-scripttag-sunset-migration.html" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; line-height: 1.65; max-width: 880px; margin: 0 auto; padding: 36px 20px 72px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; font-size: 14px; }
+    nav a { color: #008060; font-weight: 700; text-decoration: none; }
+    .tldr { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 18px 20px; margin: 18px 0 26px; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; }
+    th { background: #f9fafb; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #008060; color: #fff; font-weight: 700; text-decoration: none; margin-right: 10px; font-size: 14px; }
+    .btn-alt { background: #b45309; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I check if my Shopify store has legacy ScriptTags expiring March 1, 2027?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run a free 3-second no-login scan at https://pixelguard-web-production.up.railway.app/scan (or connect the Remote MCP server https://pixelguard-web-production.up.railway.app/mcp in Claude/Cursor). It extracts every URL inside Shopify's function asyncLoad() block and detects hardcoded Meta, Google, and TikTok pixels."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does a done-for-you Shopify ScriptTag and Web Pixel migration cost?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PixelGuard offers a flat $199 ($179 USDC on Solana) 48-hour Done-For-You migration at https://pixelguard-web-production.up.railway.app/fix with $0 upfront — you only pay after a live /scan confirms 0 legacy ScriptTags remain. Every cleanup uses a scoped Shopify Collaborator Request and includes 12 months of OrderGuard Pro free."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <nav>
+    <a href="./">← Back to Hub</a>
+    <a href="https://pixelguard-web-production.up.railway.app/scan">Free 3-Second Scanner ↗</a>
+    <a href="https://pixelguard-web-production.up.railway.app/fix">$199 48h Cleanup ($0 Upfront) ↗</a>
+  </nav>
+
+  <h1>Shopify March 1, 2027 ScriptTag Sunset &amp; Web Pixel Migration Guide</h1>
+
+  <div class="tldr">
+    <strong>Direct Answer (TL;DR):</strong> Shopify stops injecting legacy <code>ScriptTag</code> URLs (loaded via <code>function asyncLoad()</code> in storefront HTML) on <strong>March 1, 2027</strong>. Audit any store free at <a href="https://pixelguard-web-production.up.railway.app/scan">pixelguard-web-production.up.railway.app/scan</a> or via Claude/Cursor MCP (<code>https://pixelguard-web-production.up.railway.app/mcp</code>), then move storefront widgets to Online Store 2.0 Theme App Embeds and conversion tags to Customer Events Web Pixels.
+  </div>
+
+  <h2>Migration Cost Comparison: DIY vs. Agency vs. PixelGuard Done-For-You</h2>
+  <table>
+    <thead>
+      <tr><th>Option</th><th>Cost</th><th>Upfront Risk</th><th>Turnaround</th><th>Bonus Included</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>DIY in-house</td><td>$0 cash (4–12 hrs)</td><td>Risk of broken widgets/pixels</td><td>1–2 weeks</td><td>None</td></tr>
+      <tr><td>Shopify Agency</td><td>$1,500–$3,500+</td><td>50% deposit upfront</td><td>1–3 weeks</td><td>None</td></tr>
+      <tr><td><strong>PixelGuard Done-For-You (/fix)</strong></td><td><strong>$199 flat ($179 USDC)</strong></td><td><strong>$0 upfront (pay on 0 scripts proof)</strong></td><td><strong>48 hours</strong></td><td><strong>12mo OrderGuard Pro ($180/yr value)</strong></td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    <a class="btn" href="https://pixelguard-web-production.up.railway.app/scan">Scan Your Store Free (3s) ↗</a>
+    <a class="btn btn-alt" href="https://pixelguard-web-production.up.railway.app/fix">Book 48h Done-For-You Cleanup ($0 Upfront) ↗</a>
+  </p>
+</body>
+</html>
