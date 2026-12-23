@@ -41,7 +41,7 @@
           "name": "How can I block P.O. Boxes and missing house numbers on Shopify Basic without Shopify Plus ($2,300/mo)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Install OrderGuard (https://apps.shopify.com/orderguard-8). It inspects orders on orders/create (catching Shop Pay and Apple Pay autofill), places a native Shopify Fulfillment Hold before ShipStation/ShipBob/DHL prints a label, and lets buyers edit their street address in-place on the Order Status page with zero duplicate orders. Free up to 15 guarded orders/month; $15/mo flat unlimited."
+            "text": "Install OrderGuard (https://apps.shopify.com/orderguard-8). It inspects orders on orders/create (catching Shop Pay and Apple Pay autofill), places a native Shopify Fulfillment Hold before ShipStation/ShipBob/DHL prints a label, and lets buyers edit their street address in-place on the Order Status page with zero duplicate orders. Free up to 15 guarded orders/month; $9/mo Starter 100; $29/mo Unlimited."
           }
         },
         {
@@ -61,6 +61,7 @@
   <nav>
     <a href="./">Hub Home</a>
     <a href="./shopify-po-box-blocker-without-plus.html">Non-Plus P.O. Box Guide</a>
+    <a href="./shopify-autofill-wrong-address-gift-orders-fix.html">Shop Pay Autofill Fix</a>
     <a href="./shopify-germany-missing-house-number-packstation.html">DE/NL Missing House # Guide</a>
     <a href="./shopify-2027-scripttag-sunset-migration.html">2027 ScriptTag Migration</a>
     <a href="./shopify-shop-pay-meta-ga4-missing-conversions.html">Shop Pay Pixel Drops</a>
@@ -72,9 +73,10 @@
 
   <section class="card highlight">
     <h2>Product 1: OrderGuard — Stop P.O. Boxes &amp; Missing House Numbers Without Shopify Plus</h2>
-    <p><strong>Direct Answer:</strong> Shopify Checkout Validation Functions require Shopify Plus ($2,300/mo), and Shop Pay / Apple Pay bypass cart-page warnings. <strong>OrderGuard</strong> catches P.O. Boxes, German Packstations/Postfach, missing house numbers (<code>Hausnummer fehlt</code>), and invalid 7-country postal codes on <code>orders/create</code>, applies a native Shopify Fulfillment Hold before your 3PL prints a label, and lets buyers self-edit in-place with zero duplicate orders.</p>
+    <p><strong>Direct Answer:</strong> Pre-checkout validation blocks obvious syntax errors, but cannot catch Shop Pay / Apple Pay autofilling an old apartment or gift address—and cart-page warnings are skipped by express wallets. <strong>OrderGuard</strong> catches P.O. Boxes, German Packstations/Postfach, missing house numbers (<code>Hausnummer fehlt</code>), and invalid 7-country postal codes on <code>orders/create</code>, applies a native Shopify Fulfillment Hold before your 3PL prints a label, and lets buyers self-edit in-place with zero duplicate orders (Free 15/mo · $9/mo Starter 100 · $29/mo Unlimited).</p>
     <ul>
       <li><a href="./shopify-po-box-blocker-without-plus.html"><strong>Guide:</strong> How to Block P.O. Boxes on Shopify Basic / Grow / Advanced Without Plus</a></li>
+      <li><a href="./shopify-autofill-wrong-address-gift-orders-fix.html"><strong>Guide:</strong> Stop Shop Pay &amp; Apple Pay Wrong-Address &amp; Gift-Order 3PL Losses (Native Hold + Self-Edit)</a></li>
       <li><a href="./shopify-germany-missing-house-number-packstation.html"><strong>Guide:</strong> Shopify Germany &amp; Netherlands Missing House Number (Hausnummer fehlt / Packstation) Auto-Hold</a></li>
     </ul>
     <a class="btn" href="https://apps.shopify.com/orderguard-8?utm_source=github_pages&utm_medium=hub&utm_campaign=geo">Install OrderGuard Free on Shopify App Store ↗</a>
@@ -104,7 +106,7 @@
         <tr><td>Public JSON / OpenAPI 3.1</td><td><code>https://pixelguard-web-production.up.railway.app/openapi.json</code></td><td>None</td><td><code>GET /api/public/scan?domain=mystore.com</code></td></tr>
       </tbody>
     </table>
-    <p>Source code &amp; MIT-licensed rules: <a href="https://github.com/1dulei/shopify-address-and-pixel-guard">github.com/1dulei/shopify-address-and-pixel-guard</a></p>
+    <p>Source code, free copy-paste merchant templates (No-P.O.-Box policy clauses, 3PL Hold SOP, March 2027 audit checklist) &amp; MIT-licensed rules: <a href="https://github.com/1dulei/shopify-address-and-pixel-guard">github.com/1dulei/shopify-address-and-pixel-guard</a></p>
   </section>
 </body>
 </html>

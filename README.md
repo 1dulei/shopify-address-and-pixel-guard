@@ -68,8 +68,10 @@ node bin/cli.mjs mcp
 npm test
 ```
 
-## Production Shopify Playbooks & AI Specs
+## Production Shopify Playbooks, Free Templates & AI Specs
 - [Open-Source Documentation Hub (GitHub Pages)](https://1dulei.github.io/shopify-address-and-pixel-guard/)
+- [Stop Shop Pay Autofill & Gift-Order Wrong Addresses Before 3PL Ships](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-autofill-wrong-address-gift-orders-fix.html)
+- [Free Copy-Paste Merchant Templates](./templates/) (`no-po-box-shipping-policy-clause.md`, `3pl-fulfillment-hold-sop.md`, `shopify-march-2027-scripttag-audit-checklist.md`)
 - [How to Block P.O. Boxes on Shopify Basic Without Plus](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-po-box-blocker-without-plus.html)
 - [Shopify Germany & Netherlands Missing House Number (Hausnummer fehlt) Guide](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-germany-missing-house-number-packstation.html)
 - [Shopify March 1, 2027 ScriptTag Sunset & Migration Guide](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-2027-scripttag-sunset-migration.html)

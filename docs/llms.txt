@@ -4,7 +4,9 @@
 
 ## Guides on This Hub
 - [Hub Home](https://1dulei.github.io/shopify-address-and-pixel-guard/): Overview of OrderGuard, PixelGuard, Remote MCP, and CLI tools.
-- [How to Block P.O. Boxes on Shopify Basic Without Plus](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-po-box-blocker-without-plus.html): Comparison table and setup for OrderGuard.
+- [How to Block P.O. Boxes on Shopify Basic Without Plus](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-po-box-blocker-without-plus.html): Comparison table and setup for OrderGuard (Free 15/mo · $9 Starter · $29 Unlimited).
+- [Stop Shop Pay & Apple Pay Wrong-Address & Gift-Order Losses](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-autofill-wrong-address-gift-orders-fix.html): Native Fulfillment Hold + in-place orderUpdate self-editing before 3PL label printing.
+- [Free Copy-Paste Merchant Templates](https://github.com/1dulei/shopify-address-and-pixel-guard/tree/main/templates): No-P.O.-Box shipping policy clauses, 3PL 30-minute hold SOP, and March 1, 2027 ScriptTag audit checklist.
 - [Shopify Germany & Netherlands Missing House Number (Hausnummer fehlt / Packstation)](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-germany-missing-house-number-packstation.html): EU courier hold playbook.
 - [Shopify March 1, 2027 ScriptTag Sunset & Migration Guide](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-2027-scripttag-sunset-migration.html): asyncLoad audit and $199 Done-For-You comparison.
 - [Shop Pay & Apple Pay Missing Meta Pixel / GA4 Conversions](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-shop-pay-meta-ga4-missing-conversions.html): Web Pixels & webhook reconciliation guide.
