@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.1dulei/shopify-address-and-pixel-guard",
+  "name": "io.github.duzi18810007664-gmail/shopify-address-and-pixel-guard",
   "title": "Shopify Address & Pixel Guard",
   "description": "Audit expiring 2027 Shopify ScriptTags, tracking pixels, and non-Plus P.O. Box shipping risks.",
   "version": "1.2.0",

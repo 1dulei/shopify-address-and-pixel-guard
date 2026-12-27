@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 test('Official MCP Registry server.json conforms to 2025-12-11 schema and <=100 char limits', () => {
   const srv = JSON.parse(fs.readFileSync(path.join(ROOT, 'server.json'), 'utf8'));
   assert.equal(srv.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
-  assert.equal(srv.name, 'io.github.1dulei/shopify-address-and-pixel-guard');
+  assert.equal(srv.name, 'io.github.duzi18810007664-gmail/shopify-address-and-pixel-guard');
   assert.ok(srv.title && srv.title.length <= 100, `title too long: ${srv.title?.length}`);
   assert.ok(srv.description && srv.description.length <= 100, `description too long: ${srv.description?.length}`);
   assert.equal(srv.remotes[0].type, 'streamable-http');
