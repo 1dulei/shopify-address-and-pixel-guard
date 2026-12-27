@@ -69,6 +69,7 @@ npm test
 ```
 
 ## Production Shopify Playbooks, Free Templates & AI Specs
+- [1-Click Shopify 2027 ScriptTag Bookmarklet & Agency Multi-Store Auditor](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-2027-scripttag-bookmarklet-and-agency-auditor.html) (Zero-install browser tool + 20-domain CSV generator)
 - [Open-Source Documentation Hub (GitHub Pages)](https://1dulei.github.io/shopify-address-and-pixel-guard/)
 - [Stop Shop Pay Autofill & Gift-Order Wrong Addresses Before 3PL Ships](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-autofill-wrong-address-gift-orders-fix.html)
 - [Free Copy-Paste Merchant Templates](./templates/) (`no-po-box-shipping-policy-clause.md`, `3pl-fulfillment-hold-sop.md`, `shopify-march-2027-scripttag-audit-checklist.md`)
