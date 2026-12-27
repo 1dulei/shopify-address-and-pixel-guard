@@ -88,14 +88,34 @@ const RAW_TRACKING_PATTERNS = [
   { platform: 'Google Tag (gtag.js)', regex: /googletagmanager\.com\/gtag\/js[^"'<\s]*/i },
   { platform: 'Google Tag Manager (gtm.js)', regex: /googletagmanager\.com\/gtm\.js[^"'<\s]*/i },
   { platform: 'TikTok Pixel', regex: /analytics\.tiktok\.com\/[^"'<\s]*/i },
+  { platform: 'Microsoft Bing UET (bat.js)', regex: /bat\.bing\.com\/[^"'<\s]*bat\.js/i },
 ];
 
 export function extractAsyncLoadScriptTags(html) {
-  const fnMatch = /function\s+asyncLoad\s*\(\s*\)\s*\{([\s\S]*?)\}/i.exec(html);
-  if (!fnMatch) return { count: 0, domains: [], entries: [], hardcodedTracking: detectHardcodedTracking(html) };
+  const source = String(html || '');
+  const asyncLoadBlockDetected = /(?:function\s+asyncLoad\s*\(|asyncLoad\s*=\s*function\s*\()/i.test(source);
+  if (!asyncLoadBlockDetected) {
+    return {
+      count: 0,
+      asyncLoadBlockDetected: false,
+      domains: [],
+      entries: [],
+      hardcodedTracking: detectHardcodedTracking(source),
+    };
+  }
 
-  const urlsMatch = fnMatch[1].match(/var\s+urls\s*=\s*\[([\s\S]*?)\]/i);
-  if (!urlsMatch) return { count: 0, domains: [], entries: [], hardcodedTracking: detectHardcodedTracking(html) };
+  const startIdx = source.search(/(?:function\s+asyncLoad\s*\(|asyncLoad\s*=\s*function\s*\()/i);
+  const windowSlice = source.slice(startIdx, startIdx + 12000);
+  const urlsMatch = windowSlice.match(/(?:var|let|const)\s+urls\s*=\s*\[([\s\S]*?)\]/i);
+  if (!urlsMatch) {
+    return {
+      count: 0,
+      asyncLoadBlockDetected: true,
+      domains: [],
+      entries: [],
+      hardcodedTracking: detectHardcodedTracking(source),
+    };
+  }
 
   const entries = [];
   const domains = new Set();
@@ -104,18 +124,20 @@ export function extractAsyncLoadScriptTags(html) {
   while ((m = tokenRe.exec(urlsMatch[1])) !== null) {
     const rawUrl = m[1].replace(/\\\//g, '/').trim();
     if (!rawUrl) continue;
+    const normalizedUrl = rawUrl.startsWith('//') ? `https:${rawUrl}` : rawUrl;
     let domain = 'unknown';
     try {
-      domain = new URL(rawUrl.startsWith('//') ? `https:${rawUrl}` : rawUrl).hostname.toLowerCase();
+      domain = new URL(normalizedUrl).hostname.toLowerCase();
     } catch {
-      domain = rawUrl.slice(0, 64);
+      domain = normalizedUrl.slice(0, 64);
     }
-    entries.push({ url: rawUrl, domain });
+    entries.push({ url: normalizedUrl, domain });
     domains.add(domain);
   }
-  const strippedHtml = html.replace(fnMatch[0], '');
+  const strippedHtml = source.replace(urlsMatch[0], '');
   return {
     count: entries.length,
+    asyncLoadBlockDetected: true,
     domains: Array.from(domains),
     entries,
     hardcodedTracking: detectHardcodedTracking(strippedHtml),

@@ -73,6 +73,18 @@ test('extracts legacy Shopify asyncLoad ScriptTags and hardcoded tracking pixels
   assert.deepEqual(res.hardcodedTracking, ['Meta Pixel (fbevents.js)']);
 });
 
+test('extracts minified const/single-quote/protocol-relative asyncLoad ScriptTags and Bing UET (v1.3.0 fix)', () => {
+  const minifiedHtml = `
+    <script>window.asyncLoad = function(){ if(!window.Shopify){return;} const urls=['\\/\\/static.klaviyo.com\\/onsite\\/js\\/klaviyo.js','https://cdn.luckyorange.com/w.js']; };</script>
+    <script src="https://bat.bing.com/bat.js"></script>
+  `;
+  const res = extractAsyncLoadScriptTags(minifiedHtml);
+  assert.equal(res.asyncLoadBlockDetected, true);
+  assert.equal(res.count, 2);
+  assert.deepEqual(res.domains, ['static.klaviyo.com', 'cdn.luckyorange.com']);
+  assert.deepEqual(res.hardcodedTracking, ['Microsoft Bing UET (bat.js)']);
+});
+
 test('stdio MCP server handles initialize, tools/list, and tools/call cleanly over stdin/stdout', async () => {
   const child = spawn(process.execPath, [path.join(repoRoot, 'bin', 'mcp-server.mjs')], {
     stdio: ['pipe', 'pipe', 'pipe'],

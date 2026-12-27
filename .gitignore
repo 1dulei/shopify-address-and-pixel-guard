@@ -1,0 +1,3 @@
+node_modules/
+sentry-tracing/node_modules/
+.env

@@ -1,0 +1,10 @@
+{
+  "name": "commerceguard-sentry-tracing",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Real @sentry/node AI Agent Tracing harness for Shopify Address & Pixel Guard (v1.2.0 buggy vs v1.3.0 fixed comparison).",
+  "dependencies": {
+    "@sentry/node": "^10.0.0"
+  }
+}
