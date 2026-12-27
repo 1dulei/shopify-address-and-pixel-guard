@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shopify March 1, 2027 ScriptTag Shutoff: Google Ads, Bing UET &amp; Affiliate Web Pixel Migration Guide</title>
+  <meta name="description" content="Exact Customer Events Web Pixel replacement snippets for Google Ads, Microsoft Bing UET, and affiliate trackers before Shopify's March 1, 2027 ScriptTag shutoff." />
+  <link rel="canonical" href="https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-google-ads-bing-uet-web-pixel-migration-2027.html" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; line-height: 1.65; max-width: 880px; margin: 0 auto; padding: 36px 20px 72px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; font-size: 14px; }
+    nav a { color: #008060; font-weight: 700; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; }
+    th { background: #f9fafb; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #008060; color: #fff; font-weight: 700; text-decoration: none; margin-right: 10px; margin-top: 8px; }
+    .btn-alt { background: #b45309; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "When does Shopify stop supporting legacy ScriptTags?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shopify discontinues legacy asyncLoad() ScriptTag injection on March 1, 2027. Stores must migrate Google Ads, Bing UET, Meta Pixel, and affiliate scripts to sandboxed Customer Events Web Pixels."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I check if my Shopify store still has expiring ScriptTags without logging in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run a free 3-second storefront scan at https://pixelguard-web-production.up.railway.app/scan or use the interactive CommerceGuard Agentic Desk at https://1dulei.github.io/shopify-address-and-pixel-guard/agentic-web.html."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0WVC49XS1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X0WVC49XS1');</script>
+</head>
+<body>
+  <nav>
+    <a href="./">← Docs Hub</a>
+    <a href="./agentic-web.html">Interactive Agentic Desk</a>
+    <a href="./shopify-2027-scripttag-sunset-migration.html">2027 ScriptTag Matrix</a>
+    <a href="./shopify-express-checkout-po-box-dhl-house-number-fix.html">Express Checkout P.O. Box Fix</a>
+  </nav>
+  <h1>Shopify March 1, 2027 ScriptTag Shutoff: Exact Web Pixel Replacements for Google Ads &amp; Bing UET</h1>
+  <p><strong>Direct Answer:</strong> On <strong>March 1, 2027</strong>, legacy <code>asyncLoad()</code> ScriptTag scripts stop executing on Shopify storefronts. Move Google Ads, Microsoft Bing UET, and affiliate conversion tags into <strong>Settings → Customer events → Custom Web Pixels</strong> using <code>analytics.subscribe("checkout_completed", ...)</code>.</p>
+  <table>
+    <thead><tr><th>Tracker</th><th>Legacy Method (Breaks Mar 1, 2027)</th><th>2027 Web Pixel Replacement</th><th>Basic/Grow Compatible?</th></tr></thead>
+    <tbody>
+      <tr><td>Google Ads</td><td>Additional Scripts / ScriptTag <code>gtag()</code></td><td><code>checkout_completed</code> Custom Web Pixel or Google &amp; YouTube App</td><td>Yes</td></tr>
+      <tr><td>Bing UET</td><td><code>bat.bing.com/bat.js</code> ScriptTag</td><td><code>checkout_completed</code> pushing <code>uetq.push("event","purchase",...)</code></td><td>Yes</td></tr>
+      <tr><td>Affiliate Tracking</td><td><code>window.Shopify.checkout</code> DOM script</td><td>Sandboxed <code>event.data.checkout.order.id</code> &amp; <code>totalPrice</code></td><td>Yes</td></tr>
+    </tbody>
+  </table>
+  <h2>Google Ads Customer Events Web Pixel Snippet</h2>
+  <pre>analytics.subscribe("checkout_completed", (event) =&gt; {
+  const checkout = event.data.checkout;
+  gtag("event", "conversion", {
+    send_to: "AW-XXXXXXXXX/YYYYYYYYY",
+    value: Number(checkout.totalPrice.amount),
+    currency: checkout.currencyCode,
+    transaction_id: checkout.order?.id || checkout.token
+  });
+});</pre>
+  <h2>Microsoft Bing UET Customer Events Web Pixel Snippet</h2>
+  <pre>analytics.subscribe("checkout_completed", (event) =&gt; {
+  const checkout = event.data.checkout;
+  window.uetq = window.uetq || [];
+  window.uetq.push("event", "purchase", {
+    revenue_value: Number(checkout.totalPrice.amount),
+    currency: checkout.currencyCode,
+    transaction_id: checkout.order?.id || checkout.token
+  });
+});</pre>
+  <p>
+    <a class="btn" href="https://pixelguard-web-production.up.railway.app/scan">Free 3-Second ScriptTag Scanner ↗</a>
+    <a class="btn btn-alt" href="https://pixelguard-web-production.up.railway.app/fix">Book $199 48h Cleanup ($0 Upfront) ↗</a>
+  </p>
+</body>
+</html>

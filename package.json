@@ -1,6 +1,6 @@
 {
   "name": "shopify-address-and-pixel-guard",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Zero-dependency Shopify MCP Server & CLI: audit expiring March 1, 2027 asyncLoad ScriptTags, Web Pixels, and non-Plus P.O. Box / Packstation / missing house number shipping risks.",
   "type": "module",
   "main": "./src/index.mjs",

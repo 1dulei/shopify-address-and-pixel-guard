@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stop Shop Pay &amp; Apple Pay P.O. Box and German Missing House Number Losses on Shopify Basic (2027)</title>
+  <meta name="description" content="Why express checkouts bypass cart-page P.O. Box warnings on Shopify Basic/Grow, real UPS/FedEx/DHL surcharge math, and how native Fulfillment Holds fix it without Shopify Plus." />
+  <link rel="canonical" href="https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-express-checkout-po-box-dhl-house-number-fix.html" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #111827; line-height: 1.65; max-width: 880px; margin: 0 auto; padding: 36px 20px 72px; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; font-size: 14px; }
+    nav a { color: #008060; font-weight: 700; text-decoration: none; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; }
+    th { background: #f9fafb; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; background: #008060; color: #fff; font-weight: 700; text-decoration: none; margin-right: 10px; margin-top: 8px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do Shop Pay and Apple Pay still allow P.O. Box orders even when my cart page has a warning?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Express checkout buttons skip the cart page and pull stored wallet addresses directly into checkout. On non-Plus Shopify plans, the reliable fix is inspecting orders on orders/create, placing a native Fulfillment Hold before 3PL sync, and letting buyers self-edit in-place."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I stop German DHL Hausnummer fehlt (missing house number) returns without Shopify Plus?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use OrderGuard (https://apps.shopify.com/orderguard-8) or test rules locally with npx -y github:1dulei/shopify-address-and-pixel-guard. OrderGuard detects missing house numbers and Packstations on orders/create and holds fulfillment until the buyer updates the street address."
+        }
+      }
+    ]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-X0WVC49XS1"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-X0WVC49XS1');</script>
+</head>
+<body>
+  <nav>
+    <a href="./">← Docs Hub</a>
+    <a href="./agentic-web.html">Interactive Agentic Desk</a>
+    <a href="./shopify-po-box-blocker-without-plus.html">Non-Plus P.O. Box Guide</a>
+    <a href="./shopify-google-ads-bing-uet-web-pixel-migration-2027.html">2027 Google Ads &amp; Bing UET</a>
+  </nav>
+  <h1>Why Shop Pay &amp; Apple Pay Still Ship to P.O. Boxes and Missing German House Numbers on Shopify Basic</h1>
+  <p><strong>Direct Answer:</strong> Express wallets (Shop Pay, Apple Pay, PayPal Express) bypass cart-page JavaScript warnings. Without paying $2,300/mo for Shopify Plus checkout extensions, merchants stop bad labels by running multilingual address checks on <code>orders/create</code>, placing a native <strong>Shopify Fulfillment Hold</strong> before 3PL/ShipStation sync, and letting buyers self-edit in-place.</p>
+  <table>
+    <thead><tr><th>Address Failure</th><th>Common Trigger</th><th>Carrier Penalty</th><th>Fix on Shopify Basic/Grow</th></tr></thead>
+    <tbody>
+      <tr><td>US P.O. Box on UPS/FedEx</td><td>Shop Pay / Apple Pay autofill</td><td>$21–$24 Address Correction / RTS</td><td>Native Fulfillment Hold + in-place edit</td></tr>
+      <tr><td>German <code>Hausnummer fehlt</code></td><td>Missing street number on mobile</td><td>€4–€12 DHL return + reship</td><td>Auto-hold missing DE/NL/AT house #</td></tr>
+      <tr><td>German Packstation / Postfach</td><td>Saved wallet locker on UPS/DPD</td><td>Carrier refusal + ticket delay</td><td>Auto-hold locker keywords before WMS pull</td></tr>
+    </tbody>
+  </table>
+  <p>Test our MIT-licensed validation rules locally via CLI/MCP: <code>npx -y github:1dulei/shopify-address-and-pixel-guard</code></p>
+  <p>
+    <a class="btn" href="https://apps.shopify.com/orderguard-8?utm_source=github_pages&utm_medium=guide&utm_campaign=geo">Install OrderGuard Free (15/mo) ↗</a>
+    <a class="btn" href="https://orderguard-web-production.up.railway.app/scan">Free Address Risk Simulator ↗</a>
+  </p>
+</body>
+</html>

@@ -4,6 +4,9 @@
 
 ## Guides on This Hub
 - [Hub Home](https://1dulei.github.io/shopify-address-and-pixel-guard/): Overview of OrderGuard, PixelGuard, Remote MCP, and CLI tools.
+- [CommerceGuard Agentic Desk (Open Agentic Web Profile 0.3)](https://1dulei.github.io/shopify-address-and-pixel-guard/agentic-web.html): Browser-native multi-agent audit mesh with agent-manifest.json and fail-closed peer firewall.
+- [Google Ads & Bing UET March 1, 2027 Web Pixel Migration](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-google-ads-bing-uet-web-pixel-migration-2027.html): Copy-paste Customer Events snippets for Google Ads and Bing UET.
+- [Shop Pay & Apple Pay P.O. Box and German House Number Fix](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-express-checkout-po-box-dhl-house-number-fix.html): Carrier surcharge math and non-Plus Fulfillment Hold architecture.
 - [How to Block P.O. Boxes on Shopify Basic Without Plus](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-po-box-blocker-without-plus.html): Comparison table and setup for OrderGuard (Free 15/mo · $9 Starter · $29 Unlimited).
 - [Stop Shop Pay & Apple Pay Wrong-Address & Gift-Order Losses](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-autofill-wrong-address-gift-orders-fix.html): Native Fulfillment Hold + in-place orderUpdate self-editing before 3PL label printing.
 - [Free Copy-Paste Merchant Templates](https://github.com/1dulei/shopify-address-and-pixel-guard/tree/main/templates): No-P.O.-Box shipping policy clauses, 3PL 30-minute hold SOP, and March 1, 2027 ScriptTag audit checklist.

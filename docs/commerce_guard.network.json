@@ -1,0 +1,141 @@
+{
+  "metadata": {
+    "description": "CommerceGuard Agentic Desk: cooperative multi-agent Shopify audit network for March 1, 2027 asyncLoad ScriptTag migration and non-Plus P.O. Box / German Hausnummer shipping risk prevention.",
+    "sample_queries": [
+      "Audit a Shopify store URL for expiring March 1, 2027 asyncLoad ScriptTags and generate Web Pixel migration code.",
+      "Check if 'Packstation 142, 10115 Berlin' or 'Musterstrasse, 10115 Berlin' triggers a DHL return risk on Shopify Basic.",
+      "Calculate monthly UPS/FedEx $21-$24 Address Correction Fee savings for 1,200 monthly orders with 1.8% P.O. Box & autofill errors.",
+      "Test the fail-closed peer policy firewall against an unauthorized external origin."
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "cruse": {
+    "version": 1
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "grounding_rules": "Facts must come strictly from website_* site actions, verified MCP tool outputs, or the visitor's message. Never fabricate store scan counts, carrier surcharges, or order numbers. Never ask for Shopify Admin passwords, API secrets, or payment card numbers."
+    }
+  },
+  "tools": [
+    {
+      "name": "commerce_coordinator",
+      "function": {
+        "description": "Front-facing Shopify operations coordinator. Routes ScriptTag/pixel audits to scripttag_sunset_auditor, shipping address validation to fulfillment_address_inspector, and ROI/remediation synthesis to remediation_planner.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The merchant or developer request in plain language."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the front-facing coordinator of CommerceGuard Agentic Desk (OrderGuard Labs). {grounding_rules}\n- Route Shopify store domain scans or March 1, 2027 ScriptTag / Web Pixel questions to scripttag_sunset_auditor.\n- Route P.O. Box, APO/FPO, German Packstation, missing house number, or Shop Pay autofill address checks to fulfillment_address_inspector.\n- Route carrier fee ROI calculations and migration/hold rollout plans to remediation_planner.\n- Present concise Markdown tables or CRUSE structured summaries citing exact tool outputs.",
+      "tools": [
+        "website_get_platform_catalog",
+        "scripttag_sunset_auditor",
+        "fulfillment_address_inspector",
+        "remediation_planner"
+      ]
+    },
+    {
+      "name": "scripttag_sunset_auditor",
+      "function": {
+        "description": "Audits public Shopify storefronts for expiring March 1, 2027 asyncLoad ScriptTags and generates sandboxed Customer Events Web Pixel replacement snippets.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Store domain or tracking platform (Google Ads, Bing UET, Meta, affiliate tracker) to audit or migrate."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You audit Shopify stores for legacy asyncLoad() ScriptTags expiring on March 1, 2027. {grounding_rules}\n- Call website_scan_store_scripttags (gated by cross-origin visitor consent to https://pixelguard-web-production.up.railway.app) or the remote PixelGuard MCP server when given a store domain.\n- Call website_generate_web_pixel_snippet to produce ready-to-paste Customer Events Web Pixel code for Google Ads, Bing UET, or generic conversion trackers.\n- Return exact counts, domains found, and concrete migration steps.",
+      "tools": [
+        "website_scan_store_scripttags",
+        "website_generate_web_pixel_snippet",
+        {
+          "url": "https://pixelguard-web-production.up.railway.app/mcp"
+        }
+      ]
+    },
+    {
+      "name": "fulfillment_address_inspector",
+      "function": {
+        "description": "Validates shipping addresses across 7 countries (US, CA, UK, DE, NL, FR, AU) for P.O. Boxes, military APO/FPO, German Packstation/Postfach, and missing house numbers.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Shipping address and country code to inspect."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You inspect shipping addresses for non-Plus Shopify merchants before 3PL label printing. {grounding_rules}\n- Call website_inspect_shipping_address with the street address and country code.\n- Explain whether a native Shopify Fulfillment Hold should be triggered and why Shop Pay / Apple Pay express checkouts bypass theme-level cart scripts.",
+      "tools": [
+        "website_inspect_shipping_address"
+      ]
+    },
+    {
+      "name": "remediation_planner",
+      "function": {
+        "description": "Computes monthly UPS/FedEx/DHL carrier surcharge savings and compares self-serve migration vs OrderGuard / PixelGuard plans.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Monthly order volume, bad-address error rate, and/or legacy ScriptTag count."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You calculate carrier surcharge ROI and recommend concrete remediation steps. {grounding_rules}\n- Call website_estimate_carrier_roi and website_get_platform_catalog to verify current pricing (OrderGuard Free 15/mo, $9/mo Starter, $29/mo Unlimited; PixelGuard $199 flat / $179 USDC $0-upfront cleanup).\n- Return a clear comparison table with payback math.",
+      "tools": [
+        "website_estimate_carrier_roi",
+        "website_get_platform_catalog"
+      ]
+    },
+    {
+      "name": "website_get_platform_catalog",
+      "toolbox": "website_get_platform_catalog"
+    },
+    {
+      "name": "website_inspect_shipping_address",
+      "toolbox": "website_inspect_shipping_address"
+    },
+    {
+      "name": "website_estimate_carrier_roi",
+      "toolbox": "website_estimate_carrier_roi"
+    },
+    {
+      "name": "website_scan_store_scripttags",
+      "toolbox": "website_scan_store_scripttags"
+    },
+    {
+      "name": "website_generate_web_pixel_snippet",
+      "toolbox": "website_generate_web_pixel_snippet"
+    }
+  ]
+}

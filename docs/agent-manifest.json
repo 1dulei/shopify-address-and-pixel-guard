@@ -1,0 +1,67 @@
+{
+  "brand": "CommerceGuard Agentic Desk (OrderGuard & PixelGuard)",
+  "networks": [
+    {
+      "name": "commerce_guard_desk",
+      "front_man": "commerce_coordinator",
+      "hocon": "./commerce_guard.network.json",
+      "description": "Multi-agent Shopify operations desk: audits expiring March 1, 2027 asyncLoad ScriptTags, checks multilingual P.O. Box and missing German/Dutch house number risks, and computes carrier surcharge ROI.",
+      "tags": [
+        "agentified-website",
+        "shopify",
+        "ecommerce",
+        "mcp",
+        "security"
+      ],
+      "sample_queries": [
+        "Audit a Shopify store URL for expiring March 1, 2027 asyncLoad ScriptTags and generate Web Pixel migration code.",
+        "Check if 'Packstation 142, 10115 Berlin' or 'Musterstrasse, 10115 Berlin' triggers a DHL return risk on Shopify Basic.",
+        "Calculate monthly UPS/FedEx $21-$24 Address Correction Fee savings for 1,200 monthly orders with 1.8% P.O. Box & autofill errors.",
+        "Test the fail-closed peer policy firewall against an unauthorized external origin."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://pixelguard-web-production.up.railway.app",
+    "https://orderguard-web-production.up.railway.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Fail-closed pre-execution firewall: permits cross-origin calls only to verified OrderGuard Labs endpoints in allowed_peers after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "commerce_guard_desk",
+    "front_man": "commerce_coordinator",
+    "available": true,
+    "endpoint": "https://pixelguard-web-production.up.railway.app/mcp"
+  },
+  "theme": {
+    "primary": "#008060"
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_platform_catalog",
+      "inspect_shipping_address",
+      "estimate_carrier_roi",
+      "scan_store_scripttags",
+      "generate_web_pixel_snippet"
+    ]
+  }
+}
