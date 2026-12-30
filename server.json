@@ -3,7 +3,7 @@
   "name": "io.github.1dulei/shopify-address-and-pixel-guard",
   "title": "Shopify Address & Pixel Guard",
   "description": "Audit expiring 2027 Shopify ScriptTags, tracking pixels, and non-Plus P.O. Box shipping risks.",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "repository": {
     "url": "https://github.com/1dulei/shopify-address-and-pixel-guard",
     "source": "github"

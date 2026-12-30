@@ -14,11 +14,13 @@
 - [1-Click Shopify 2027 ScriptTag Bookmarklet & Agency Multi-Store Auditor](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-2027-scripttag-bookmarklet-and-agency-auditor.html): Zero-install browser bookmarklet to inspect live Shopify stores + batch 20-domain CSV auditor for agencies and 3PLs.
 - [Shopify March 1, 2027 ScriptTag Sunset & Migration Guide](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-2027-scripttag-sunset-migration.html): asyncLoad audit and $199 Done-For-You comparison.
 - [Shop Pay & Apple Pay Missing Meta Pixel / GA4 Conversions](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-shop-pay-meta-ga4-missing-conversions.html): Web Pixels & webhook reconciliation guide.
+- [$99 Express Shop Pay & Ad-Pixel Fix ($0 Upfront, 24h)](https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-99-express-shop-pay-ad-pixel-fix.html): Fix hardcoded Meta/GA4/TikTok theme tags missing checkout conversions.
 
 ## Live Tools & Endpoints
 - OrderGuard on Shopify App Store: https://apps.shopify.com/orderguard-8
 - OrderGuard Free Address Risk Scanner: https://orderguard-web-production.up.railway.app/scan
 - PixelGuard Free 2027 ScriptTag Scanner: https://pixelguard-web-production.up.railway.app/scan
-- PixelGuard $199 ($0 Upfront) 48h Cleanup: https://pixelguard-web-production.up.railway.app/fix
+- PixelGuard $99 ($0 Upfront) 24h Express Ad-Pixel Fix: https://pixelguard-web-production.up.railway.app/fix?tier=99
+- PixelGuard $199 ($0 Upfront) 48h Full Cleanup: https://pixelguard-web-production.up.railway.app/fix
 - PixelGuard Remote MCP (Streamable HTTP): https://pixelguard-web-production.up.railway.app/mcp
 - Open-Source Stdio MCP & CLI: https://github.com/1dulei/shopify-address-and-pixel-guard

@@ -89,18 +89,35 @@ const RAW_TRACKING_PATTERNS = [
   { platform: 'Google Tag Manager (gtm.js)', regex: /googletagmanager\.com\/gtm\.js[^"'<\s]*/i },
   { platform: 'TikTok Pixel', regex: /analytics\.tiktok\.com\/[^"'<\s]*/i },
   { platform: 'Microsoft Bing UET (bat.js)', regex: /bat\.bing\.com\/[^"'<\s]*bat\.js/i },
+  { platform: 'Pinterest Tag', regex: /ct\.pinterest\.com\/[^"'<\s]*|s\.pinimg\.com\/ct\/core\.js/i },
+  { platform: 'Snapchat Pixel', regex: /sc-static\.net\/scevent\.min\.js[^"'<\s]*/i },
 ];
+
+function buildAdAttributionRisks(source, hardcodedTracking) {
+  const hasWebPixelsManager = /web-pixels-manager/i.test(source);
+  const duplicateFiringRisk = hasWebPixelsManager && hardcodedTracking.length > 0;
+  const severity = duplicateFiringRisk || hardcodedTracking.length >= 2 ? 'HIGH' : hardcodedTracking.length === 1 ? 'MEDIUM' : 'LOW';
+  return {
+    hasWebPixelsManager,
+    unsandboxedAdPixelCount: hardcodedTracking.length,
+    duplicateFiringRisk,
+    severity,
+    expressFixUrl: 'https://pixelguard-web-production.up.railway.app/fix?tier=99',
+  };
+}
 
 export function extractAsyncLoadScriptTags(html) {
   const source = String(html || '');
   const asyncLoadBlockDetected = /(?:function\s+asyncLoad\s*\(|asyncLoad\s*=\s*function\s*\()/i.test(source);
   if (!asyncLoadBlockDetected) {
+    const hardcodedTracking = detectHardcodedTracking(source);
     return {
       count: 0,
       asyncLoadBlockDetected: false,
       domains: [],
       entries: [],
-      hardcodedTracking: detectHardcodedTracking(source),
+      hardcodedTracking,
+      adAttributionRisks: buildAdAttributionRisks(source, hardcodedTracking),
     };
   }
 
@@ -108,12 +125,14 @@ export function extractAsyncLoadScriptTags(html) {
   const windowSlice = source.slice(startIdx, startIdx + 12000);
   const urlsMatch = windowSlice.match(/(?:var|let|const)\s+urls\s*=\s*\[([\s\S]*?)\]/i);
   if (!urlsMatch) {
+    const hardcodedTracking = detectHardcodedTracking(source);
     return {
       count: 0,
       asyncLoadBlockDetected: true,
       domains: [],
       entries: [],
-      hardcodedTracking: detectHardcodedTracking(source),
+      hardcodedTracking,
+      adAttributionRisks: buildAdAttributionRisks(source, hardcodedTracking),
     };
   }
 
@@ -135,12 +154,14 @@ export function extractAsyncLoadScriptTags(html) {
     domains.add(domain);
   }
   const strippedHtml = source.replace(urlsMatch[0], '');
+  const hardcodedTracking = detectHardcodedTracking(strippedHtml);
   return {
     count: entries.length,
     asyncLoadBlockDetected: true,
     domains: Array.from(domains),
     entries,
-    hardcodedTracking: detectHardcodedTracking(strippedHtml),
+    hardcodedTracking,
+    adAttributionRisks: buildAdAttributionRisks(source, hardcodedTracking),
   };
 }
 

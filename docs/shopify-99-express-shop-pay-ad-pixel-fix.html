@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fix Shopify Shop Pay &amp; Hardcoded Meta/GA4 Pixel Drops ($99 Express · $0 Upfront)</title>
+  <meta name="description" content="Stop losing 20-35% of Shop Pay and Checkout purchase conversions from hardcoded theme fbevents.js, gtag.js, or TikTok pixels. Free 3-second storefront audit + $99 flat 24h Web Pixel fix ($0 upfront)." />
+  <link rel="canonical" href="https://1dulei.github.io/shopify-address-and-pixel-guard/shopify-99-express-shop-pay-ad-pixel-fix.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why do hardcoded theme Meta Pixel (fbevents.js) and Google Tag (gtag.js) miss Shop Pay conversions on Shopify?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Shopify's Checkout Extensibility sandbox blocks raw theme JavaScript inside checkout and Shop Pay express checkout. Hardcoded theme pixels fire on product and cart pages (often double-counting alongside Shopify Web Pixels Manager) but cannot execute on checkout_completed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much does it cost to migrate hardcoded theme ad pixels to Shopify Custom Web Pixels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PixelGuard offers a flat $99 ($89 USDC on Solana) 24-hour Express Shop Pay & Ad Pixel Fix with $0 due upfront at https://pixelguard-web-production.up.railway.app/fix?tier=99. You pay only after a live test checkout confirms clean conversion firing."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; color: #111827; line-height: 1.65; }
+    h1 { font-size: 32px; line-height: 1.25; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    th, td { border: 1px solid #d1d5db; padding: 10px 12px; text-align: left; }
+    th { background: #f3f4f6; }
+    .cta { display: inline-block; padding: 12px 20px; border-radius: 8px; background: #008060; color: #fff; text-decoration: none; font-weight: 700; margin-right: 10px; margin-top: 8px; }
+    .cta-alt { background: #b45309; }
+    .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px 20px; margin: 22px 0; }
+  </style>
+</head>
+<body>
+  <p><a href="./">&larr; Back to OrderGuard Labs Documentation Hub</a></p>
+  <h1>Fix Shopify Shop Pay &amp; Hardcoded Meta/GA4/TikTok Pixel Drops ($99 Express &middot; $0 Upfront)</h1>
+  <p>If your Shopify storefront still loads raw <code>fbevents.js</code>, <code>gtag.js</code>, <code>gtm.js</code>, or <code>analytics.tiktok.com</code> inside <code>theme.liquid</code> alongside Shopify&apos;s <code>web-pixels-manager</code>, your ad platforms are seeing distorted upper-funnel counts while missing real Shop Pay &amp; Checkout conversions.</p>
+
+  <div class="box">
+    <strong>Check Your Store in 3 Seconds (No Login Required):</strong><br />
+    <a class="cta" href="https://pixelguard-web-production.up.railway.app/scan">Run Free Ad-Pixel &amp; ScriptTag Audit &rarr;</a>
+    <a class="cta cta-alt" href="https://pixelguard-web-production.up.railway.app/fix?tier=99">Book $99 Express 24h Fix ($0 Upfront) &rarr;</a>
+  </div>
+
+  <h2>Why Theme-Hardcoded Pixels Bleed Ad Spend</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Tracking Setup</th>
+        <th>Fires in Shop Pay &amp; Checkout?</th>
+        <th>Duplicate PageView / ATC Risk</th>
+        <th>Cost &amp; Turnaround</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Raw <code>theme.liquid</code> Meta / GA4 / TikTok tags</td>
+        <td>No (blocked by Checkout Extensibility sandbox)</td>
+        <td>High when coexisting with Web Pixels Manager</td>
+        <td>Ongoing ROAS &amp; bidding loss</td>
+      </tr>
+      <tr>
+        <td>Shopify Agency Retainer</td>
+        <td>Yes (after manual migration)</td>
+        <td>Low</td>
+        <td>$500&ndash;$1,500 &middot; 1&ndash;2 weeks</td>
+      </tr>
+      <tr>
+        <td><strong>PixelGuard Express Ad-Pixel Fix</strong></td>
+        <td><strong>Yes (sandboxed <code>checkout_completed</code> verified)</strong></td>
+        <td><strong>Deduplicated &amp; verified</strong></td>
+        <td><strong>$99 flat ($89 USDC) &middot; 24h &middot; $0 upfront</strong></td>
+      </tr>
+      <tr>
+        <td><strong>PixelGuard Full 2027 ScriptTag + Web Pixel Migration</strong></td>
+        <td><strong>Yes + 0 expiring March 1, 2027 ScriptTags</strong></td>
+        <td><strong>Clean theme + sandboxed events</strong></td>
+        <td><strong>$199 flat ($179 USDC) &middot; 48h &middot; $0 upfront</strong></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Also Shipping Physical Orders via 3PL / UPS / FedEx?</h2>
+  <p>Install <a href="https://apps.shopify.com/orderguard-8">OrderGuard on the Shopify App Store</a> to auto-hold P.O. Box, Packstation, and missing house number orders before labels print and let buyers fix addresses in-place with zero duplicate orders.</p>
+</body>
+</html>
